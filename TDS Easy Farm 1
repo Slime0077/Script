@@ -151,6 +151,15 @@ local args = {
 }
 
 game:GetService("ReplicatedStorage").Network.Modifiers:FindFirstChild("RF:BulkVoteModifiers"):InvokeServer(unpack(args))
+
+local args = {
+    [1] = {
+        ["HiddenEnemies"] = true
+    }
+}
+
+game:GetService("ReplicatedStorage").Network.Modifiers:FindFirstChild("RF:BulkVoteModifiers"):InvokeServer(unpack(args))
+
 end
 
 function SpawnMap(Map)
