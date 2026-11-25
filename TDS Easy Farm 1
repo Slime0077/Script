@@ -143,6 +143,16 @@ function ActivateAbility(Tower, Ability)
 game:GetService("ReplicatedStorage").RemoteFunction:InvokeServer(unpack(args))
 end
 
+local function Modifiers()
+local args = {
+    [1] = {
+        ["Limitation"] = true
+    }
+}
+
+game:GetService("ReplicatedStorage").Network.Modifiers:FindFirstChild("RF:BulkVoteModifiers"):InvokeServer(unpack(args))
+end
+
 function SpawnMap(Map)
     local args = {
     [1] = "LobbyVoting",
@@ -154,6 +164,7 @@ game:GetService("ReplicatedStorage").RemoteFunction:InvokeServer(unpack(args))
 end
 
 function StartMap(Map)
+    Modifiers()
     SpawnMap(Map)
     task.wait(2)
     local args = {
@@ -173,18 +184,6 @@ local args2 = {
 
 game:GetService("ReplicatedStorage").RemoteEvent:FireServer(unpack(args2))
 
-Modifiers()
-
-end
-
-local function Modifiers()
-local args = {
-    [1] = {
-        ["Limitation"] = true
-    }
-}
-
-game:GetService("ReplicatedStorage").Network.Modifiers:FindFirstChild("RF:BulkVoteModifiers"):InvokeServer(unpack(args))
 end
 
 local AutoSkipEnabled = false
