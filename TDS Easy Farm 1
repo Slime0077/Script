@@ -393,10 +393,11 @@ function StartNewGame()
     until EasyFarm1Completed == true
     Lose = false
     task.wait(2)
-    local Button = Player.PlayerGui.ReactGameNewRewards.Frame.gameOver.RewardsScreen.ButtonFrame.PlayAgain.button
-    if firesignal then
-        firesignal(Button.Activated)
-    end
+    --local Button = Player.PlayerGui.ReactGameNewRewards.Frame.gameOver.RewardsScreen.ButtonFrame.PlayAgain.button
+    --if firesignal then
+        --firesignal(Button.Activated)
+    --end
+    game:GetService("ReplicatedStorage").Network.GameManager:FindFirstChild("RE:Rematch"):FireServer()
 end
 
 EasyFarm1()
