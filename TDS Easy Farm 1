@@ -172,6 +172,19 @@ local args2 = {
 }
 
 game:GetService("ReplicatedStorage").RemoteEvent:FireServer(unpack(args2))
+
+Modifiers()
+
+end
+
+local function Modifiers()
+local args = {
+    [1] = {
+        ["Limitation"] = true
+    }
+}
+
+game:GetService("ReplicatedStorage").Network.Modifiers:FindFirstChild("RF:BulkVoteModifiers"):InvokeServer(unpack(args))
 end
 
 local AutoSkipEnabled = false
