@@ -19,6 +19,7 @@ MainBg.Size = UDim2.new(0.6, 0, 0.8, 0)
 MainBg.AutoButtonColor = false
 MainBg.Visible = true
 MainBg.Draggable = true
+MainBg.Visible = false
 
 local FunctionsList = Instance.new("ScrollingFrame")
 FunctionsList.Parent = MainBg
