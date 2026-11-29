@@ -15,6 +15,7 @@ local SlapBattlesID = 2380077519 -- Плейс 6403373529
 local BuildABoatID = 210851291 -- Плейс 537413528 InnerClouds 1930863474
 local SpiderID = 1776914212 -- Плейс 5118969548
 local BloxFruitsID = 994732206 -- Плейс -
+local NPCOrDieID = 4019583467 -- Плейс -
 
 --- Anti AFK ---
 task.spawn(function()
@@ -575,4 +576,6 @@ end, Color3.new(1, 0.74902, 0), nil, false)
 
 elseif game.GameId == SpiderID then
 	loadstring(game:HttpGet("https://raw.githubusercontent.com/Slime0077/Script/refs/heads/main/SDhub%20Spider"))()
+elseif game.GameId == NPCOrDieID then
+	loadstring(game:HttpGet("https://raw.githubusercontent.com/Slime0077/Script/refs/heads/main/SDhub%20NPC%20Or%20Die"))()
 end
