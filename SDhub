@@ -16,6 +16,7 @@ local BuildABoatID = 210851291 -- Плейс 537413528 InnerClouds 1930863474
 local SpiderID = 1776914212 -- Плейс 5118969548
 local BloxFruitsID = 994732206 -- Плейс -
 local NPCOrDieID = 4019583467 -- Плейс -
+local TowerDefenceSimulator = 1176784616 -- Плейс 3260590327
 
 --- Anti AFK ---
 task.spawn(function()
@@ -578,4 +579,6 @@ elseif game.GameId == SpiderID then
 	loadstring(game:HttpGet("https://raw.githubusercontent.com/Slime0077/Script/refs/heads/main/SDhub%20Spider"))()
 elseif game.GameId == NPCOrDieID then
 	loadstring(game:HttpGet("https://raw.githubusercontent.com/Slime0077/Script/refs/heads/main/SDhub%20NPC%20Or%20Die"))()
+elseif game.GameId == TowerDefenceSimulator then
+	loadstring(game:HttpGet("https://raw.githubusercontent.com/Slime0077/Script/refs/heads/main/SDhub%20TDS"))()
 end
