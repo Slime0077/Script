@@ -204,7 +204,7 @@ local args = {
 game:GetService("ReplicatedStorage").RemoteFunction:InvokeServer(unpack(args))
 end
 
-end, Color3.new(0,78431, 0,50980, 0,31372), nil, false, 1, "Number")
+end, Color3.fromRGB(200, 130, 80), nil, false, 1, "Number")
 
 AddFunctionTextBox("Lobby", "OpenMidGradeCrates", "Open Mid Grade Crates", 3, function(InputValue)
 
@@ -219,7 +219,7 @@ local args = {
 game:GetService("ReplicatedStorage").RemoteFunction:InvokeServer(unpack(args))
 end
 
-end, Color3.new(0,78431, 0,78431, 0,78431), nil, false, 1, "Number")
+end, Color3.fromRGB(200, 200, 200), nil, false, 1, "Number")
 
 AddFunctionTextBox("Lobby", "OpenHighGradeCrates", "Open High Grade Crates", 3, function(InputValue)
 
