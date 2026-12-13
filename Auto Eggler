@@ -1,4 +1,11 @@
 local Player = game.Players.localPlayer
+
+local args = {
+    [1] = 1
+}
+
+game:GetService("ReplicatedStorage").Common.Dialogue.Remotes.ResondToDialogue:FireServer(unpack(args))
+
 for _, Egg in pairs(workspace.TrialCompletedPoints:GetChildren()) do
 Player.Character.PrimaryPart.CFrame = Egg.root.CFrame
 task.wait(0.75)
@@ -6,3 +13,11 @@ firetouchinterest(Player.Character.Head, Egg.root.TouchInterest, 0)
 firetouchinterest(Player.Character.Head, Egg.root.TouchInterest, 1)
 task.wait(0.75)
 end
+
+local args = {
+    [1] = "AwardBadge"
+}
+
+game:GetService("ReplicatedStorage").Common.Dialogue.Remotes.TriggerDialogue:FireServer(unpack(args))
+
+
