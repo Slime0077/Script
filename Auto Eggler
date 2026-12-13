@@ -1,10 +1,14 @@
 local Player = game.Players.localPlayer
 
-local args = {
-    [1] = 1
-}
-
-game:GetService("ReplicatedStorage").Common.Dialogue.Remotes.ResondToDialogue:FireServer(unpack(args))
+task.wait(0.5)
+game:GetService("ReplicatedStorage").Common.Dialogue.Remotes.ResondToDialogue:FireServer(1)
+task.wait(0.25)
+game:GetService("ReplicatedStorage").Common.Dialogue.Remotes.ResondToDialogue:FireServer(1)
+task.wait(0.25)
+game:GetService("ReplicatedStorage").Common.Dialogue.Remotes.ResondToDialogue:FireServer(1)
+task.wait(0.25)
+game:GetService("ReplicatedStorage").Common.Dialogue.Remotes.ResondToDialogue:FireServer(1)
+task.wait(1)
 
 for _, Egg in pairs(workspace.TrialCompletedPoints:GetChildren()) do
 Player.Character.PrimaryPart.CFrame = Egg.root.CFrame
