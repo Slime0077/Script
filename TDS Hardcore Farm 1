@@ -1,0 +1,401 @@
+local Player = game.Players.LocalPlayer
+
+local Music = workspace:WaitForChild("Music")
+local Lose = false
+
+Music.Changed:Connect(function()
+    if Music.Value == "Lose" then
+        Lose = true
+        AutoSkip(false)
+        Restart()
+    end
+end)
+
+local CashTextLabel = nil
+local LastCashValue = -1
+
+local function ParseCash(Text)
+    if not Text then return 0 end
+    local CleanText = Text:gsub("[%$,%s]", "")
+    return tonumber(CleanText) or 0
+end
+
+local function GetPlayerCash()
+    if not CashTextLabel then
+        local PlayerGui = Player:WaitForChild("PlayerGui")
+        local ReactHotbar = PlayerGui:WaitForChild("ReactUniversalHotbar", 5)
+        
+        if ReactHotbar then
+            local Frame = ReactHotbar:WaitForChild("Frame", 5)
+            if Frame then
+                local Values = Frame:WaitForChild("values", 5)
+                if Values then
+                    local Cash = Values:WaitForChild("cash", 5)
+                    if Cash then
+                        CashTextLabel = Cash:WaitForChild("amount", 5)
+                    end
+                end
+            end
+        end
+        
+        if not CashTextLabel then return 0 end
+    end
+
+    local CurrentCash = ParseCash(CashTextLabel.Text)
+    
+    if CurrentCash ~= LastCashValue then
+        LastCashValue = CurrentCash
+    end
+    
+    return CurrentCash
+end
+
+local function WaitUntil(UntilArg1, UntilArg2, UntilType)
+    if UntilType == "Comparison2" then
+        repeat
+            task.wait(0.1)
+        until UntilArg1 >= UntilArg2
+        return true
+    end
+end
+
+local function WaitUntilMoney(Required)
+    local Money = GetPlayerCash()
+    repeat
+        Money = GetPlayerCash()
+        task.wait(0.1)
+    until Money >= Required or Lose == true
+    return true
+end
+
+local function PlaceTower(Tower, Position)
+    local NewSpawnedTower = nil
+    
+    local TowerConnection
+    TowerConnection = workspace.Towers.ChildAdded:Connect(function(NewTower)
+        NewSpawnedTower = NewTower
+        TowerConnection:Disconnect()
+    end)
+    
+    local args = {
+        [1] = "Troops",
+        [2] = "Place",
+        [3] = {
+            ["Rotation"] = CFrame.new(0, 0, 0) * CFrame.Angles(0, 0, 0),
+            ["Position"] = Position
+        },
+        [4] = Tower
+    }
+    game:GetService("ReplicatedStorage").RemoteFunction:InvokeServer(unpack(args))
+    
+    local StartTime = tick()
+    while not NewSpawnedTower and (tick() - StartTime) < 3 do
+        task.wait(0.05)
+    end
+    
+    if TowerConnection.Connected then
+        TowerConnection:Disconnect()
+    end
+    
+    return NewSpawnedTower
+end
+
+local function UpgradeTower(Tower)
+    local args = {
+        [1] = "Troops",
+        [2] = "Upgrade",
+        [3] = "Set",
+        [4] = {
+            ["Troop"] = Tower --workspace.Towers.Default
+        }
+    }
+
+    game:GetService("ReplicatedStorage").RemoteFunction:InvokeServer(unpack(args))
+end
+
+local AutoSkipEnabled = false
+
+function AutoSkip(Enabled)
+
+    AutoSkipEnabled = Enabled
+
+    if Enabled == false then
+        return
+    end
+
+    task.spawn(function()
+        while AutoSkipEnabled do
+            local args = {
+                [1] = "Voting",
+                [2] = "Skip"
+            }
+
+            game:GetService("ReplicatedStorage").RemoteFunction:InvokeServer(unpack(args))
+            task.wait()
+        end
+    end)
+end
+
+local function Skip()
+local args = {
+        [1] = "Voting",
+        [2] = "Skip"
+    }
+
+    game:GetService("ReplicatedStorage").RemoteFunction:InvokeServer(unpack(args))
+end
+
+local HardcoreFarm1Completed = false
+
+local function HardcoreFarm1()
+    HardcoreFarm1Completed = false
+    WaitUntilMoney(300)
+    local Farm1 = PlaceTower("Farm", Vector3.new(-11.35, 1.55, 24.25))
+    task.wait(1)
+    WaitUntilMoney(200)
+    UpgradeTower(Farm1)
+    task.wait(1)
+    WaitUntilMoney(300)
+    local Farm2 = PlaceTower("Farm", Vector3.new(-11.35, 1.50, 28.5))
+    task.wait(1)
+    WaitUntilMoney(200)
+    UpgradeTower(Farm2)
+    task.wait(1)
+    Skip()
+    AutoSkip(true)
+    WaitUntilMoney(300)
+    local Farm3 = PlaceTower("Farm", Vector3.new(-11.35, 1.45, 32))
+    task.wait(1)
+    WaitUntilMoney(200)
+    UpgradeTower(Farm3)
+    task.wait(1)
+    WaitUntilMoney(300)
+    local Farm4 = PlaceTower("Farm", Vector3.new(-11.35, 1.35, 35.65))
+    task.wait(1)
+    WaitUntilMoney(200)
+    UpgradeTower(Farm4)
+    task.wait(1)
+    WaitUntilMoney(300)
+    local Farm5 = PlaceTower("Farm", Vector3.new(-11.35, 1.25, 39.5))
+    task.wait(1)
+    WaitUntilMoney(200)
+    UpgradeTower(Farm5)
+    task.wait(1)
+
+    WaitUntilMoney(550)
+    local Boomerang1 = PlaceTower("Boomerang", Vector3.new(10, 1.23, 22))
+    task.wait(1)
+    WaitUntilMoney(400)
+    UpgradeTower(Boomerang1)
+    task.wait(1)
+    WaitUntilMoney(750)
+    UpgradeTower(Boomerang1)
+    task.wait(1)
+
+
+
+    WaitUntilMoney(300)
+    local Farm6 = PlaceTower("Farm", Vector3.new(-15.45, 1.53, 24.35))
+    task.wait(1)
+    WaitUntilMoney(200)
+    UpgradeTower(Farm6)
+    task.wait(1)
+    local Farm7 = PlaceTower("Farm", Vector3.new(-15.55, 1.55, 28))
+    task.wait(1)
+    WaitUntilMoney(200)
+    UpgradeTower(Farm7)
+    task.wait(1)
+    local Farm8 = PlaceTower("Farm", Vector3.new(-15.55, 1.54, 31.8))
+    task.wait(1)
+    WaitUntilMoney(200)
+    UpgradeTower(Farm8)
+    task.wait(1)
+    local Farm9 = PlaceTower("Farm", Vector3.new(-15.7, 1.43, 35.7))
+    task.wait(1)
+    WaitUntilMoney(200)
+    UpgradeTower(Farm9)
+    task.wait(1)
+    local Farm10 = PlaceTower("Farm", Vector3.new(-15.4, 1.18, 40))
+    task.wait(1)
+    WaitUntilMoney(200)
+    UpgradeTower(Farm10)
+    task.wait(1)
+
+
+
+    WaitUntilMoney(600)
+    UpgradeTower(Farm1)
+    task.wait(1)
+    WaitUntilMoney(600)
+    UpgradeTower(Farm2)
+    task.wait(1)
+    WaitUntilMoney(600)
+    UpgradeTower(Farm3)
+    task.wait(1)
+    WaitUntilMoney(600)
+    UpgradeTower(Farm4)
+    task.wait(1)
+    WaitUntilMoney(600)
+    UpgradeTower(Farm5)
+    task.wait(1)
+    WaitUntilMoney(600)
+    UpgradeTower(Farm6)
+    task.wait(1)
+    WaitUntilMoney(600)
+    UpgradeTower(Farm7)
+    task.wait(1)
+    WaitUntilMoney(600)
+    UpgradeTower(Farm8)
+    task.wait(1)
+    WaitUntilMoney(600)
+    UpgradeTower(Farm9)
+    task.wait(1)
+    WaitUntilMoney(600)
+    UpgradeTower(Farm10)
+    task.wait(1)
+
+
+
+    WaitUntilMoney(2500)
+    UpgradeTower(Boomerang1)
+    task.wait(1)
+
+    WaitUntilMoney(1250)
+    UpgradeTower(Farm1)
+    task.wait(1)
+    WaitUntilMoney(1250)
+    UpgradeTower(Farm2)
+    task.wait(1)
+    WaitUntilMoney(1250)
+    UpgradeTower(Farm3)
+    task.wait(1)
+    WaitUntilMoney(1250)
+    UpgradeTower(Farm4)
+    task.wait(1)
+    WaitUntilMoney(1250)
+    UpgradeTower(Farm5)
+    task.wait(1)
+
+    WaitUntilMoney(2250)
+    local CrookBoss1 = PlaceTower("Crook Boss", Vector3.new(12, 1.2, 29.3))
+    task.wait(1)
+    WaitUntilMoney(1500)
+    UpgradeTower(CrookBoss1)
+    task.wait(1)
+    WaitUntilMoney(2750)
+    UpgradeTower(CrookBoss1)
+    task.wait(1)
+    WaitUntilMoney(2250)
+    local CrookBoss2 = PlaceTower("Crook Boss", Vector3.new(12, 1.25, 26.2))
+    task.wait(1)
+    WaitUntilMoney(1500)
+    UpgradeTower(CrookBoss2)
+    task.wait(1)
+    WaitUntilMoney(2750)
+    UpgradeTower(CrookBoss2)
+    task.wait(1)
+
+    WaitUntilMoney(1250)
+    UpgradeTower(Farm6)
+    task.wait(1)
+    WaitUntilMoney(1250)
+    UpgradeTower(Farm7)
+    task.wait(1)
+    WaitUntilMoney(1250)
+    UpgradeTower(Farm8)
+    task.wait(1)
+    WaitUntilMoney(1250)
+    UpgradeTower(Farm9)
+    task.wait(1)
+    WaitUntilMoney(1250)
+    UpgradeTower(Farm10)
+    task.wait(1)
+
+
+
+    WaitUntilMoney(7000)
+    UpgradeTower(Boomerang1)
+    task.wait(1)
+
+    WaitUntilMoney(550)
+    local Boomerang2 = PlaceTower("Boomerang", Vector3.new(6.8, 1.3, 22))
+    task.wait(1)
+    WaitUntilMoney(400)
+    UpgradeTower(Boomerang2)
+    task.wait(1)
+    WaitUntilMoney(750)
+    UpgradeTower(Boomerang2)
+    task.wait(1)
+    WaitUntilMoney(2500)
+    UpgradeTower(Boomerang2)
+    task.wait(1)
+    WaitUntilMoney(7000)
+    UpgradeTower(Boomerang2)
+    task.wait(1)
+
+
+
+    WaitUntilMoney(2250)
+    local CrookBoss3 = PlaceTower("Crook Boss", Vector3.new(6.34, 1.4, 28))
+    task.wait(1)
+    WaitUntilMoney(1500)
+    UpgradeTower(CrookBoss3)
+    task.wait(1)
+    WaitUntilMoney(2750)
+    UpgradeTower(CrookBoss3)
+    task.wait(1)
+    WaitUntilMoney(14000)
+    UpgradeTower(CrookBoss3)
+    task.wait(1)
+
+    WaitUntilMoney(125)
+    local Scout = PlaceTower("Scout", Vector3.new(4.25, 1.4, 35.45))
+    task.wait(1)
+
+    WaitUntilMoney(1850)
+    local Minigunner = PlaceTower("Minigunner", Vector3.new(4.47, 1.4, 39.73))
+    task.wait(1)
+
+    WaitUntilMoney(2250)
+    local CrookBoss4 = PlaceTower("Crook Boss", Vector3.new(6.47, 1.4, 31.15))
+    task.wait(1)
+    WaitUntilMoney(1500)
+    UpgradeTower(CrookBoss4)
+    task.wait(1)
+    WaitUntilMoney(2750)
+    UpgradeTower(CrookBoss4)
+    task.wait(1)
+    WaitUntilMoney(14000)
+    UpgradeTower(CrookBoss4)
+    task.wait(1)
+
+    WaitUntilMoney(2250)
+    local CrookBoss5 = PlaceTower("Crook Boss", Vector3.new(3.12, 1.4, 27.8))
+    task.wait(1)
+    WaitUntilMoney(1500)
+    UpgradeTower(CrookBoss5)
+    task.wait(1)
+    WaitUntilMoney(2750)
+    UpgradeTower(CrookBoss5)
+    task.wait(1)
+    WaitUntilMoney(14000)
+    UpgradeTower(CrookBoss5)
+    task.wait(1)
+    HardcoreFarm1Completed = true
+end
+
+function Restart()
+    Lose = false
+    AutoSkip(false)
+    task.wait(2)
+    Skip()
+    repeat
+        task.wait(1)
+    until HardcoreFarm1Completed == true
+    Lose = false
+    task.wait(2)
+    HardcoreFarm1()
+end
+
+
+HardcoreFarm1()
