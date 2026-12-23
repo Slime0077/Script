@@ -433,5 +433,5 @@ function StartNewGame()
     game:GetService("ReplicatedStorage").Network.GameManager:FindFirstChild("RE:Rematch"):FireServer()
 end
 
-task.wait(5)
+task.wait(10)
 EasyFarm1()
