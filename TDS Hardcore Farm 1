@@ -352,8 +352,8 @@ local function HardcoreFarm1()
     local Minigunner = PlaceTower("Minigunner", Vector3.new(4.25, 1.4, 35.5))
     task.wait(1)
 
-    WaitUntilMoney(1400)
-    local MillitaryBase = PlaceTower("Millitary Base", Vector3.new(4.25, 1.4, 44))
+    WaitUntilMoney(1850)
+    local MillitaryBase = PlaceTower("Minigunner", Vector3.new(4.25, 1.4, 44))
     task.wait(1)
 
     WaitUntilMoney(2250)
