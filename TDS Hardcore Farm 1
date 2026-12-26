@@ -353,7 +353,7 @@ local function HardcoreFarm1()
     task.wait(1)
 
     WaitUntilMoney(12000)
-    local MechaBase = PlaceTower(EvolvedMecha Base", Vector3.new(4.25, 1.4, 42))
+    local MechaBase = PlaceTower("EvolvedMecha Base", Vector3.new(4.25, 1.4, 42))
     task.wait(1)
 
     WaitUntilMoney(2250)
