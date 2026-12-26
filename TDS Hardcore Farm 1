@@ -348,12 +348,12 @@ local function HardcoreFarm1()
     UpgradeTower(CrookBoss3)
     task.wait(1)
 
-    WaitUntilMoney(1850)
-    local Minigunner = PlaceTower("Minigunner", Vector3.new(4.25, 1.4, 36))
+    WaitUntilMoney(125)
+    local Scout = PlaceTower("Scout", Vector3.new(4.25, 1.4, 36))
     task.wait(1)
 
-    WaitUntilMoney(1400)
-    local MilitaryBase = PlaceTower("Military Base", Vector3.new(4.25, 1.4, 42))
+    WaitUntilMoney(12000)
+    local MechaBase = PlaceTower(EvolvedMecha Base", Vector3.new(4.25, 1.4, 42))
     task.wait(1)
 
     WaitUntilMoney(2250)
