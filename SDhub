@@ -491,6 +491,18 @@ AddFunctionBool("Badges", "GetGloveTrap", "Get Glove Trap", 12, function(On_Off)
 
 end, Color3.new(0.294118, 0.294118, 0.294118), nil, false)
 
+AddFunction("Badges", "KillJerry", "Kill Jerry", 13, function()																--Jerry
+
+game:GetService("RunService").RenderStepped:Connect(function()
+	game.Players.LocalPlayer.Character:FindFirstChild("HumanoidRootPart").CFrame = workspace.KillPart.CFrame * CFrame.new(0, 150, 0)
+	if workspace:FindFirstChild("Boss") and workspace.Boss:FindFirstChildOfClass("Humanoid") then
+		workspace.Boss:FindFirstChildOfClass("Humanoid").Health = -math.huge
+		workspace.Boss:FindFirstChildOfClass("Humanoid").Sit = true
+	end
+end)
+
+end, Color3.new(0.372549, 0.792157, 1), nil, false)
+
 AddSection("Main", "Main", 1)																--Main Section
 task.wait(0.25)
 AddFunction("Main", "ComingSoon", "ComingSoon", 1, function()
