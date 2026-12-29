@@ -44,6 +44,7 @@ local function AddPresentToSleigh()
     TeleportPlayer(CurrentPresent.Root.CFrame)
     fireproximityprompt(CurrentPresent.Root.PickupPrompt)
     task.wait(0.5)
+    CurrentPresent = nil
     TeleportPlayer(workspace.KrampusNightMap.Stations.Sleigh.Sleigh.LoadZone.CFrame)
     fireproximityprompt(workspace.KrampusNightMap.Stations.Sleigh.Sleigh.LoadZone.LoadSpot.LoadPrompt)
     task.wait(0.5)
