@@ -491,7 +491,9 @@ AddFunctionBool("Badges", "GetGloveTrap", "Get Glove Trap", 12, function(On_Off)
 
 end, Color3.new(0.294118, 0.294118, 0.294118), nil, false)
 
-AddFunction("Badges", "KillJerry", "Kill Jerry", 13, function()																--Jerry
+AddSection("Main", "Main", 1)																--Main Section
+task.wait(0.25)
+AddFunction("Main", "KillJerryIn Place", "Kill Jerry (In Place)", 1, function()																--Jerry
 
 game:GetService("RunService").RenderStepped:Connect(function()
 	game.Players.LocalPlayer.Character:FindFirstChild("HumanoidRootPart").CFrame = workspace.KillPart.CFrame * CFrame.new(0, 150, 0)
@@ -502,13 +504,6 @@ game:GetService("RunService").RenderStepped:Connect(function()
 end)
 
 end, Color3.new(0.372549, 0.792157, 1), nil, false)
-
-AddSection("Main", "Main", 1)																--Main Section
-task.wait(0.25)
-AddFunction("Main", "ComingSoon", "ComingSoon", 1, function()
-	local Player = game.Players.LocalPlayer
-	print(Player.Name .. " Эта функция будет доступна позже")
-end, nil, nil, true)
 
 AddSection("Teleport", "Teleport", 3)																--Teleport Section
 task.wait(0.25)
