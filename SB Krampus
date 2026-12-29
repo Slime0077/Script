@@ -154,9 +154,11 @@ local function MakeItem(Item)
     task.wait(0.1)
 end
 
-local PresentList1 = GetPresentList()
-MakeItem(PresentList1[1])
-MakeItem(PresentList1[2])
-MakeItem(PresentList1[3])
-MakeItem(PresentList1[4])
-AddPresentToSleigh()
+for i = 1, 8 do
+    local PresentListTable = GetPresentList()
+    MakeItem(PresentListTable[1])
+    MakeItem(PresentListTable[2])
+    MakeItem(PresentListTable[3])
+    MakeItem(PresentListTable[4])
+    AddPresentToSleigh()
+end
