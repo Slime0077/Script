@@ -1,9 +1,9 @@
 local Player = game.Players.LocalPlayer
 
-local function TeleportPlayer(CFrame)
-    Player.Character.HumanoidRootPart.CFrame = CFrame
+local function TeleportPlayer(NewCFrame)
+    Player.Character.HumanoidRootPart.CFrame = NewCFrame
     task.wait(0.25)
-    Player.Character.HumanoidRootPart.CFrame = CFrame.new(CFrame.Position, CFrame.Position + CFrame.LookVector)
+    Player.Character.HumanoidRootPart.CFrame = CFrame.new(NewCFrame.Position, NewCFrame.Position + NewCFrame.LookVector)
 end
 
 for _, InvisibleWall in pairs(workspace.KrampusNightMap.InviWalls:GetChildren()) do
@@ -160,3 +160,4 @@ MakeItem(PresentList1[2])
 MakeItem(PresentList1[3])
 MakeItem(PresentList1[4])
 AddPresentToSleigh()
+
