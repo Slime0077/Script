@@ -1,0 +1,161 @@
+local Player = game.Players.LocalPlayer
+
+local function TeleportPlayer(CFrame)
+    Player.Character.HumanoidRootPart.CFrame = CFrame
+    task.wait(0.1)
+end
+
+for _, InvisibleWall in pairs(workspace.KrampusNightMap.InviWalls:GetChildren()) do
+InvisibleWall.CanCollide = false
+end
+
+local PeepPrompt = workspace.KrampusNightMap.Stations.PresentStations.PlushieBox.TakeSnowPeep.TakePrompt
+local RobPrompt = workspace.KrampusNightMap.Stations.PresentStations.PlushieBox.TakeRob.TakePrompt
+local BobPrompt = workspace.KrampusNightMap.Stations.PresentStations.PlushieBox.TakeBob.TakePrompt
+local MakePlushPrompt = workspace.KrampusNightMap.Stations.PresentStations.StuffingBox.StuffingPoint.StuffPrompt
+local CanePrompt = workspace.KrampusNightMap.CandyCaneBox.TakeCandyCane.TakePrompt
+local FridgePrompt = workspace.KrampusNightMap.Stations.PresentStations.Fridge1.OpenFridge.TakePrompt
+local OvenBakePrompt = workspace.KrampusNightMap.Stations.PresentStations.Oven1.OvenDoor.BakePrompt
+local OvenTakePrompt = workspace.KrampusNightMap.Stations.PresentStations.Oven1.OvenDoor.TakeOutPrompt
+
+local CurrentPresent
+local PresentListNumber = 1
+
+PeepPrompt.HoldDuration = 0
+RobPrompt.HoldDuration = 0
+BobPrompt.HoldDuration = 0
+MakePlushPrompt.HoldDuration = 0
+CanePrompt.HoldDuration = 0
+FridgePrompt.HoldDuration = 0
+OvenBakePrompt.HoldDuration = 0
+OvenTakePrompt.HoldDuration = 0
+
+local function AddItemToPresent()
+    if not CurrentPresent then
+        CurrentPresent = workspace["Gift Box"]
+    end
+    TeleportPlayer(CurrentPresent.Root.CFrame)
+    fireproximityprompt(CurrentPresent.Root.AddToBoxPrompt)
+end
+
+local function AddPresentToSleigh()
+    if not CurrentPresent then return end
+    TeleportPlayer(CurrentPresent.Root.CFrame)
+    fireproximityprompt(CurrentPresent.Root.PickupPrompt)
+    task.wait(0.1)
+    TeleportPlayer(workspace.KrampusNightMap.Stations.Sleigh.Sleigh.LoadZone.CFrame)
+    fireproximityprompt(workspace.KrampusNightMap.Stations.Sleigh.Sleigh.LoadZone.LoadSpot.LoadPrompt)
+    task.wait(0.1)
+end
+
+local function MakePlush(Plush)
+    if Plush == "Peep" then
+        TeleportPlayer(workspace.KrampusNightMap.Stations.PresentStations.PlushieBox.TakeSnowPeep.CFrame)
+        fireproximityprompt(PeepPrompt)
+    elseif Plush == "Rob" then
+        TeleportPlayer(workspace.KrampusNightMap.Stations.PresentStations.PlushieBox.TakeRob.CFrame)
+        fireproximityprompt(RobPrompt)
+    elseif Plush == "Bob" then
+        TeleportPlayer(workspace.KrampusNightMap.Stations.PresentStations.PlushieBox.TakeBob.CFrame)
+        fireproximityprompt(BobPrompt)
+    end
+    task.wait(0.1)
+    TeleportPlayer(workspace.KrampusNightMap.Stations.PresentStations.StuffingBox.StuffingPoint.CFrame)
+    fireproximityprompt(MakePlushPrompt)
+end
+
+local function BakeGinger()
+    TeleportPlayer(workspace.KrampusNightMap.Stations.PresentStations.Fridge1.OpenFridge.CFrame)
+    fireproximityprompt(FridgePrompt)
+    task.wait(0.1)
+    TeleportPlayer(workspace.KrampusNightMap.Stations.PresentStations.Oven1.OvenDoor.CFrame)
+    fireproximityprompt(OvenBakePrompt)
+    while true do
+        if OvenTakePrompt.Enabled == true then
+            break
+        end
+        task.wait(1)
+    end
+    TeleportPlayer(workspace.KrampusNightMap.Stations.PresentStations.Oven1.OvenDoor.CFrame)
+    fireproximityprompt(OvenTakePrompt)
+end
+
+local function GetCane()
+    TeleportPlayer(workspace.KrampusNightMap.CandyCaneBox.TakeCandyCane.CFrame)
+    fireproximityprompt(CanePrompt)
+end
+
+local GiftsList = {
+    ["- SNOW PEEP PLUSHIE"] = "Peep",
+    ["- rob PLUSHIE"] = "Rob",
+    ["- bob PLUSHIE"] = "Bob",
+    ["- GINGERBREAD"] = "Ginger",
+    ["- CANDY CANE"] = "Cane"
+}
+
+local function GetPresentList()
+    local PresentLists = game:GetService("Players").LocalPlayer.PlayerGui.PresentOrders.Checklist.Presents
+    local OldestPresentList
+
+    local GiftsInList = {
+        [1] = nil,
+        [2] = nil,
+        [3] = nil,
+        [4] = nil
+    }
+
+    for ListNumber = 1, 8 do
+        local PresentList = PresentLists:FindFirstChild("Present" .. ListNumber)
+        if PresentList then
+            OldestPresentList = PresentList
+            break
+        else
+            continue
+        end
+    end
+
+    for _, GuiElement in pairs(OldestPresentList:GetChildren()) do
+        if GuiElement:IsA("TextLabel") then
+            if GuiElement.Text:find("-") then
+                if GiftsInList[1] == nil then
+                    GiftsInList[1] = GiftsList[GuiElement.Text]
+                elseif GiftsInList[2] == nil then
+                    GiftsInList[2] = GiftsList[GuiElement.Text]
+                elseif GiftsInList[3] == nil then
+                    GiftsInList[3] = GiftsList[GuiElement.Text]
+                elseif GiftsInList[4] == nil then
+                    GiftsInList[4] = GiftsList[GuiElement.Text]
+                end
+            else
+                continue
+            end
+        else
+            continue
+        end
+    end
+
+    return GiftsInList
+end
+
+local function MakeItem(Item)
+    if Item == "Peep" then
+        MakePlush(Item)
+    elseif Item == "Rob" then
+        MakePlush(Item)
+    elseif Item == "Bob" then
+        MakePlush(Item)
+    elseif Item == "Ginger" then
+        BakeGinger()
+    elseif Item == "Cane" then
+        GetCane()
+    end
+    AddItemToPresent()
+    task.wait(0.1)
+end
+
+local PresentList1 = GetPresentList()
+MakeItem(PresentList1[1])
+MakeItem(PresentList1[2])
+MakeItem(PresentList1[3])
+MakeItem(PresentList1[4])
+AddPresentToSleigh()
