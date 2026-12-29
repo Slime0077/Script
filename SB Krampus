@@ -1,7 +1,6 @@
 local Player = game.Players.LocalPlayer
 
 local function TeleportPlayer(NewCFrame)
-    print(typeof(NewCFrame))
     Player.Character.HumanoidRootPart.CFrame = NewCFrame
     task.wait(0.25)
     Player.Character.HumanoidRootPart.CFrame = CFrame.new(Player.Character.HumanoidRootPart.Position, NewCFrame.Position)
