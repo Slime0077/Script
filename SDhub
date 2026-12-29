@@ -501,7 +501,7 @@ for _, Peep in pairs(workspace.Arena.XmasSnowPeeps:GetChildren()) do
     fireclickdetector(Peep.ClickDetector)
 end
 
-end, Color3.new(0.372549, 0.792157, 1), nil, false)
+end, Color3.new(0.372549, 0.792157, 1), nil, true)
 
 AddFunction("Main", "KillJerryInPlace", "Kill Jerry (In Place)", 2, function()																--Kill Jerry
 
@@ -513,7 +513,7 @@ game:GetService("RunService").RenderStepped:Connect(function()
 	end
 end)
 
-end, Color3.new(0.372549, 0.792157, 1), nil, false)
+end, Color3.new(0.372549, 0.792157, 1), nil, true)
 
 AddSection("Teleport", "Teleport", 3)																--Teleport Section
 task.wait(0.25)
