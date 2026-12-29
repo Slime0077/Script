@@ -2,7 +2,8 @@ local Player = game.Players.LocalPlayer
 
 local function TeleportPlayer(CFrame)
     Player.Character.HumanoidRootPart.CFrame = CFrame
-    task.wait(0.1)
+    task.wait(0.25)
+    Player.Character.HumanoidRootPart.CFrame = CFrame.new(CFrame.Position, CFrame.Position + CFrame.LookVector)
 end
 
 for _, InvisibleWall in pairs(workspace.KrampusNightMap.InviWalls:GetChildren()) do
@@ -42,10 +43,10 @@ local function AddPresentToSleigh()
     if not CurrentPresent then return end
     TeleportPlayer(CurrentPresent.Root.CFrame)
     fireproximityprompt(CurrentPresent.Root.PickupPrompt)
-    task.wait(0.1)
+    task.wait(0.5)
     TeleportPlayer(workspace.KrampusNightMap.Stations.Sleigh.Sleigh.LoadZone.CFrame)
     fireproximityprompt(workspace.KrampusNightMap.Stations.Sleigh.Sleigh.LoadZone.LoadSpot.LoadPrompt)
-    task.wait(0.1)
+    task.wait(0.5)
 end
 
 local function MakePlush(Plush)
@@ -59,7 +60,7 @@ local function MakePlush(Plush)
         TeleportPlayer(workspace.KrampusNightMap.Stations.PresentStations.PlushieBox.TakeBob.CFrame)
         fireproximityprompt(BobPrompt)
     end
-    task.wait(0.1)
+    task.wait(0.5)
     TeleportPlayer(workspace.KrampusNightMap.Stations.PresentStations.StuffingBox.StuffingPoint.CFrame)
     fireproximityprompt(MakePlushPrompt)
 end
@@ -67,14 +68,14 @@ end
 local function BakeGinger()
     TeleportPlayer(workspace.KrampusNightMap.Stations.PresentStations.Fridge1.OpenFridge.CFrame)
     fireproximityprompt(FridgePrompt)
-    task.wait(0.1)
+    task.wait(0.5)
     TeleportPlayer(workspace.KrampusNightMap.Stations.PresentStations.Oven1.OvenDoor.CFrame)
     fireproximityprompt(OvenBakePrompt)
     while true do
         if OvenTakePrompt.Enabled == true then
             break
         end
-        task.wait(1)
+        task.wait(0.25)
     end
     TeleportPlayer(workspace.KrampusNightMap.Stations.PresentStations.Oven1.OvenDoor.CFrame)
     fireproximityprompt(OvenTakePrompt)
