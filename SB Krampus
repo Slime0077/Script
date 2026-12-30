@@ -101,6 +101,7 @@ local function AddPresentToSleigh()
 end
 
 local function MakePlush(Plush)
+    task.wait(0.25)
     if Plush == "Peep" then
         TeleportPlayer(workspace.KrampusNightMap.Stations.PresentStations.PlushieBox.TakeSnowPeep.CFrame)
         fireproximityprompt(PeepPrompt)
@@ -114,6 +115,7 @@ local function MakePlush(Plush)
     task.wait(0.5)
     TeleportPlayer(workspace.KrampusNightMap.Stations.PresentStations.StuffingBox.StuffingPoint.CFrame)
     fireproximityprompt(MakePlushPrompt)
+    task.wait(0.25)
 end
 
 local function BakeGinger()
@@ -217,3 +219,4 @@ for i = 1, 8 do
     MakeItem(PresentListTable[4])
     AddPresentToSleigh()
 end
+
