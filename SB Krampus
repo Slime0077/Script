@@ -1,13 +1,59 @@
 local Player = game.Players.LocalPlayer
+local Founded = false
 
-local function TeleportPlayer(NewCFrame)
+local SafePart = Instance.new("Part")
+SafePart.Name = "SafePart"
+SafePart.Parent = workspace
+SafePart.Anchored = true
+SafePart.CanCollide = true
+SafePart.Size = Vector3.new(50, 1, 50)
+SafePart.Position = Vector3.new(-300, 150, -50)
+
+local SafePartTP = Instance.new("Part")
+SafePartTP.Name = "SafePartTP"
+SafePartTP.Parent = workspace
+SafePartTP.Anchored = true
+SafePartTP.CanCollide = false
+SafePartTP.Size = Vector3.new(1, 1, 1)
+SafePartTP.Position = Vector3.new(-300, 155, -50)
+
+local function TeleportPlayer(NewCFrame, SafeSpot)
+    if SaveSpot == true then
+        Player.Character.HumanoidRootPart.CFrame = SafePartTP.CFrame
+        return
+    end
     Player.Character.HumanoidRootPart.CFrame = NewCFrame
     task.wait(0.25)
     Player.Character.HumanoidRootPart.CFrame = CFrame.new(Player.Character.HumanoidRootPart.Position, NewCFrame.Position)
 end
 
 for _, InvisibleWall in pairs(workspace.KrampusNightMap.InviWalls:GetChildren()) do
-InvisibleWall.CanCollide = false
+InvisibleWall:Destroy()
+end
+
+task.spawn(function()
+    while true do
+        task.wait(0.25)
+        if game:GetService("Players").LocalPlayer.PlayerGui.ChaseVignette.Vignette.Bottom.BackgroundTransparency ~= 1 then
+            Founded = true
+            TeleportPlayer(nil, true)
+            repeat
+                task.wait(0.25)
+            until game:GetService("Players").LocalPlayer.PlayerGui.ChaseVignette.Vignette.Bottom.BackgroundTransparency == 1
+            Founded = false
+        end
+    end
+end)
+
+local function WaitChase(NeededSafeSpot)
+    if Founded == true then
+        if NeededSafeSpot == true then
+            TeleportPlayer(nil, true)
+        end
+        repeat
+            task.wait(0.25)
+        until Founded == false
+    end
 end
 
 local PeepPrompt = workspace.KrampusNightMap.Stations.PresentStations.PlushieBox.TakeSnowPeep.TakePrompt
@@ -48,6 +94,7 @@ local function AddPresentToSleigh()
     TeleportPlayer(workspace.KrampusNightMap.Stations.Sleigh.Sleigh.LoadZone.CFrame)
     fireproximityprompt(workspace.KrampusNightMap.Stations.Sleigh.Sleigh.LoadZone.LoadSpot.LoadPrompt)
     task.wait(0.5)
+    WaitChase(true)
 end
 
 local function MakePlush(Plush)
@@ -72,6 +119,8 @@ local function BakeGinger()
     task.wait(0.5)
     TeleportPlayer(workspace.KrampusNightMap.Stations.PresentStations.Oven1.OvenDoor.CFrame)
     fireproximityprompt(OvenBakePrompt)
+    task.wait(0.5)
+    TeleportPlayer(nil, true)
     while true do
         if OvenTakePrompt.Enabled == true then
             break
@@ -151,8 +200,10 @@ local function MakeItem(Item)
     elseif Item == "Cane" then
         GetCane()
     end
+    WaitChase(true)
     AddItemToPresent()
-    task.wait(0.1)
+    task.wait(0.25)
+    WaitChase(true)
 end
 
 for i = 1, 8 do
