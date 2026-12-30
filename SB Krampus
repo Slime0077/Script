@@ -17,14 +17,15 @@ SafePartTP.CanCollide = false
 SafePartTP.Size = Vector3.new(1, 1, 1)
 SafePartTP.Position = Vector3.new(-300, 155, -50)
 
-local function TeleportPlayer(NewCFrame, SafeSpot)
-    if NewCFrame then
-        Player.Character.HumanoidRootPart.CFrame = NewCFrame
-        task.wait(0.25)
-        Player.Character.HumanoidRootPart.CFrame = CFrame.new(Player.Character.HumanoidRootPart.Position, NewCFrame.Position)
-    elseif SaveSpot == true then
-        Player.Character.HumanoidRootPart.CFrame = SafePartTP.CFrame
-    end
+local function TeleportPlayer(NewCFrame)
+    Player.Character.HumanoidRootPart.CFrame = NewCFrame
+    task.wait(0.25)
+    Player.Character.HumanoidRootPart.CFrame = CFrame.new(Player.Character.HumanoidRootPart.Position, NewCFrame.Position)
+end
+
+local function TeleportPlayerToSafeSpot()
+    Player.Character.HumanoidRootPart.CFrame = SafePartTP.CFrame
+    task.wait(0.25)
 end
 
 for _, InvisibleWall in pairs(workspace.KrampusNightMap.InviWalls:GetChildren()) do
@@ -33,26 +34,28 @@ end
 
 task.spawn(function()
     while true do
-        task.wait(0.25)
         if game:GetService("Players").LocalPlayer.PlayerGui.ChaseVignette.Vignette.Bottom.BackgroundTransparency ~= 1 then
             Founded = true
-            TeleportPlayer(nil, true)
+            TeleportPlayerToSafeSpot()
             repeat
                 task.wait(0.25)
             until game:GetService("Players").LocalPlayer.PlayerGui.ChaseVignette.Vignette.Bottom.BackgroundTransparency == 1
             Founded = false
         end
+        task.wait(0.25)
     end
 end)
 
 local function WaitChase(NeededSafeSpot)
     if Founded == true then
         if NeededSafeSpot == true then
-            TeleportPlayer(nil, true)
+            TeleportPlayerToSafeSpot()
         end
+
         repeat
             task.wait(0.25)
         until Founded == false
+        task.wait(0.25)
     end
 end
 
@@ -120,7 +123,7 @@ local function BakeGinger()
     TeleportPlayer(workspace.KrampusNightMap.Stations.PresentStations.Oven1.OvenDoor.CFrame)
     fireproximityprompt(OvenBakePrompt)
     task.wait(0.5)
-    TeleportPlayer(nil, true)
+    TeleportPlayerToSafeSpot()
     while true do
         if OvenTakePrompt.Enabled == true then
             break
@@ -214,8 +217,3 @@ for i = 1, 8 do
     MakeItem(PresentListTable[4])
     AddPresentToSleigh()
 end
-
-
-
-
-
