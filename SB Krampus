@@ -18,13 +18,13 @@ SafePartTP.Size = Vector3.new(1, 1, 1)
 SafePartTP.Position = Vector3.new(-300, 155, -50)
 
 local function TeleportPlayer(NewCFrame, SafeSpot)
-    if SaveSpot == true then
+    if NewCFrame then
+        Player.Character.HumanoidRootPart.CFrame = NewCFrame
+        task.wait(0.25)
+        Player.Character.HumanoidRootPart.CFrame = CFrame.new(Player.Character.HumanoidRootPart.Position, NewCFrame.Position)
+    elseif SaveSpot == true then
         Player.Character.HumanoidRootPart.CFrame = SafePartTP.CFrame
-        return
     end
-    Player.Character.HumanoidRootPart.CFrame = NewCFrame
-    task.wait(0.25)
-    Player.Character.HumanoidRootPart.CFrame = CFrame.new(Player.Character.HumanoidRootPart.Position, NewCFrame.Position)
 end
 
 for _, InvisibleWall in pairs(workspace.KrampusNightMap.InviWalls:GetChildren()) do
@@ -214,3 +214,8 @@ for i = 1, 8 do
     MakeItem(PresentListTable[4])
     AddPresentToSleigh()
 end
+
+
+
+
+
