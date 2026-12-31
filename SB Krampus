@@ -211,12 +211,10 @@ local function MakeItem(Item)
     WaitChase(true)
 end
 
-for i = 1, 8 do
-    local PresentListTable = GetPresentList()
-    MakeItem(PresentListTable[1])
-    MakeItem(PresentListTable[2])
-    MakeItem(PresentListTable[3])
-    MakeItem(PresentListTable[4])
-    AddPresentToSleigh()
-end
+local PresentListTable = GetPresentList()
+MakeItem(PresentListTable[1])
+MakeItem(PresentListTable[2])
+MakeItem(PresentListTable[3])
+MakeItem(PresentListTable[4])
+AddPresentToSleigh()
 
