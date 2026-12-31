@@ -508,18 +508,19 @@ AddFunction("Main", "KillJerryInPlace", "Kill Jerry (In Place)", 2, function()		
 workspace.Gravity = 0
 game.Players.LocalPlayer.Character:FindFirstChild("HumanoidRootPart").CFrame = workspace.KillPart.CFrame * CFrame.new(0, 150, 0)
 
-task.spawn(function()
-	while true do
-		task.wait(0.25)
-		game.Players.LocalPlayer.Character:FindFirstChild("HumanoidRootPart").CFrame = workspace.KillPart.CFrame * CFrame.new(0, 150, 0)
-	end
-end)
-
 game:GetService("RunService").RenderStepped:Connect(function()
-	if workspace:FindFirstChild("Boss") and workspace.Boss:FindFirstChildOfClass("Humanoid") then
-		workspace.Boss:FindFirstChildOfClass("Humanoid").Health = -math.huge
-		workspace.Boss:FindFirstChildOfClass("Humanoid").Sit = true
-	end
+    if workspace:FindFirstChild("Boss") and workspace.Boss:FindFirstChildOfClass("Humanoid") then
+        workspace.Boss:FindFirstChildOfClass("Humanoid").Health = -math.huge
+        workspace.Boss:FindFirstChildOfClass("Humanoid").Sit = true
+    end
+
+	local args = {
+	    [1] = "Attack"
+	}
+	
+	game:GetService("Players").LocalPlayer.Character.Default.RemoteFunction:InvokeServer(unpack(args))
+
+	game.Players.LocalPlayer.Character:FindFirstChild("HumanoidRootPart").CFrame = workspace:FindFirstChild("Boss").PrimaryPart.CFrame
 end)
 
 end, Color3.new(0.372549, 0.792157, 1), nil, true)
