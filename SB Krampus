@@ -7,7 +7,7 @@ SafePart.Parent = workspace
 SafePart.Anchored = true
 SafePart.CanCollide = true
 SafePart.Size = Vector3.new(50, 1, 50)
-SafePart.Position = Vector3.new(-300, 150, -50)
+SafePart.Position = Vector3.new(-1000, 150, -50)
 
 local SafePartTP = Instance.new("Part")
 SafePartTP.Name = "SafePartTP"
@@ -15,7 +15,7 @@ SafePartTP.Parent = workspace
 SafePartTP.Anchored = true
 SafePartTP.CanCollide = false
 SafePartTP.Size = Vector3.new(1, 1, 1)
-SafePartTP.Position = Vector3.new(-300, 155, -50)
+SafePartTP.Position = Vector3.new(-1000, 155, -50)
 
 local function TeleportPlayer(NewCFrame)
     Player.Character.HumanoidRootPart.CFrame = NewCFrame
