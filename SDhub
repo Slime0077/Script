@@ -506,7 +506,7 @@ end, Color3.new(0.372549, 0.792157, 1), nil, true)
 AddFunction("Main", "KillJerryInPlace", "Kill Jerry (In Place)", 2, function()																--Kill Jerry
 
 workspace.Gravity = 0
-game.Players.LocalPlayer.Character:FindFirstChild("HumanoidRootPart").CFrame = workspace.KillPart.CFrame * CFrame.new(0, 150, 0)
+game.Players.LocalPlayer.Backpack:FindFirstChildOfClass("Tool").Parent = game.Players.LocalPlayer.Character
 
 game:GetService("RunService").RenderStepped:Connect(function()
     if workspace:FindFirstChild("Boss") and workspace.Boss:FindFirstChildOfClass("Humanoid") then
