@@ -83,12 +83,13 @@ end)
 local function WaitChase(NeededSafeSpot)
     if Founded == true then
         if NeededSafeSpot == true then
-            TeleportPlayerToSafeSpot()
+            TeleportPlayerToSafeSpot(true)
         end
 
         repeat
             task.wait(0.25)
         until Founded == false
+        TeleportPlayerToSafeSpot(false)
         task.wait(0.25)
     end
 end
