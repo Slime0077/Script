@@ -42,6 +42,8 @@ SafePartTP.CanCollide = false
 SafePartTP.Size = Vector3.new(1, 1, 1)
 SafePartTP.Position = Vector3.new(-300, 155, -50)
 
+local LockerBaseCFrame = workspace.KrampusNightMap.Cover.Locker1.Base.CFrame
+
 local function TeleportPlayer(NewCFrame)
     Player.Character.HumanoidRootPart.CFrame = NewCFrame
     task.wait(0.25)
@@ -50,12 +52,14 @@ end
 
 local function TeleportPlayerToSafeSpot(Hide)
     if Hide == true then
-        Player.Character.HumanoidRootPart.CFrame = workspace.KrampusNightMap.Cover.Locker1.Base.CFrame
+        Player.Character.HumanoidRootPart.CFrame = LockerBaseCFrame
         task.wait(0.25)
+        Player.Character.HumanoidRootPart.CFrame = CFrame.new(Player.Character.HumanoidRootPart.Position, LockerBaseCFrame.Position)
         fireproximityprompt(LockerHidePrompt)
     else
-        Player.Character.HumanoidRootPart.CFrame = workspace.KrampusNightMap.Cover.Locker1.Base.CFrame
+        Player.Character.HumanoidRootPart.CFrame = LockerBaseCFrame
         task.wait(0.25)
+        Player.Character.HumanoidRootPart.CFrame = CFrame.new(Player.Character.HumanoidRootPart.Position, LockerBaseCFrame.Position)
         fireproximityprompt(LockerGetOutPrompt)
     end
     task.wait(0.25)
@@ -140,12 +144,14 @@ local function BakeGinger()
     fireproximityprompt(OvenBakePrompt)
     task.wait(0.5)
     TeleportPlayerToSafeSpot(true)
+    task.wait(0.25)
     while true do
         if OvenTakePrompt.Enabled == true then
             break
         end
         task.wait(0.25)
     end
+    task.wait(0.25)
     TeleportPlayerToSafeSpot(false)
     task.wait(0.25)
     TeleportPlayer(workspace.KrampusNightMap.Stations.PresentStations.Oven1.OvenDoor.CFrame)
