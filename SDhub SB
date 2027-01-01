@@ -178,27 +178,11 @@ local function AddFunctionTextBox(SectionName, FunctionName, FunctionText, Layou
 	end)
 end
 
-if game.PlaceId == 537413528 then                                                --Slap Battles
-
-
-
-elseif game.PlaceId == 1930863474 then                                                --Jerry
-
-else
+if game.PlaceId == 1930863474 then                                                --Jerry
 
 AddSection("Main", "Main", 1)																--Main Section
 task.wait(0.25)
-AddFunction("Main", "OpenJerryPortal", "Open Jerry Portal", 1, function()																--Jerry Portal
-
-for _, Peep in pairs(workspace.Arena.XmasSnowPeeps:GetChildren()) do
-    game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = Peep.CFrame
-    task.wait(0.1)
-    fireclickdetector(Peep.ClickDetector)
-end
-
-end, Color3.new(0.372549, 0.792157, 1), nil, true)
-
-AddFunction("Main", "KillJerryInPlace", "Kill Jerry (In Place)", 2, function()																--Kill Jerry
+AddFunction("Main", "KillJerryInPlace", "Kill Jerry", 1, function()																--Kill Jerry
 
 workspace.Gravity = 0
 game.Players.LocalPlayer.Backpack:FindFirstChildOfClass("Tool").Parent = game.Players.LocalPlayer.Character
@@ -217,6 +201,100 @@ game:GetService("RunService").RenderStepped:Connect(function()
 
 	game.Players.LocalPlayer.Character:FindFirstChild("HumanoidRootPart").CFrame = workspace:FindFirstChild("Boss").PrimaryPart.CFrame
 end)
+
+elseif game.PlaceId == 82340649038345 then                                                --Krampus
+
+AddSection("Main", "Main", 1)																--Main Section
+task.wait(0.25)
+AddFunction("Main", "MakeSnowPeep", "Make Snow Peep", 1, function()																--Make Snow Peep
+
+local Player = game.Players.LocalPlayer
+local OldCFrame = Player.Character.HumanoidRootPart.CFrame
+local PeepPrompt = workspace.KrampusNightMap.Stations.PresentStations.PlushieBox.TakeSnowPeep.TakePrompt
+local MakePlushPrompt = workspace.KrampusNightMap.Stations.PresentStations.StuffingBox.StuffingPoint.StuffPrompt
+
+PeepPrompt.HoldDuration = 0
+MakePlushPrompt.HoldDuration = 0
+
+function TeleportPlayer(NewCFrame)
+    Player.Character.HumanoidRootPart.CFrame = NewCFrame
+    task.wait(0.25)
+    Player.Character.HumanoidRootPart.CFrame = CFrame.new(Player.Character.HumanoidRootPart.Position, NewCFrame.Position)
+end
+
+TeleportPlayer(workspace.KrampusNightMap.Stations.PresentStations.PlushieBox.TakeSnowPeep.CFrame)
+fireproximityprompt(PeepPrompt)
+task.wait(0.5)
+TeleportPlayer(workspace.KrampusNightMap.Stations.PresentStations.StuffingBox.StuffingPoint.CFrame)
+fireproximityprompt(MakePlushPrompt)
+task.wait(0.25)
+TeleportPlayer(OldCFrame)
+		
+end, Color3.new(0.372549, 0.792157, 1), nil, true)
+
+AddFunction("Main", "MakeRob", "Make Rob", 2, function()																--Make Rob
+
+local Player = game.Players.LocalPlayer
+local OldCFrame = Player.Character.HumanoidRootPart.CFrame
+local RobPrompt = workspace.KrampusNightMap.Stations.PresentStations.PlushieBox.TakeRob.TakePrompt
+local MakePlushPrompt = workspace.KrampusNightMap.Stations.PresentStations.StuffingBox.StuffingPoint.StuffPrompt
+
+RobPrompt.HoldDuration = 0
+MakePlushPrompt.HoldDuration = 0
+
+function TeleportPlayer(NewCFrame)
+    Player.Character.HumanoidRootPart.CFrame = NewCFrame
+    task.wait(0.25)
+    Player.Character.HumanoidRootPart.CFrame = CFrame.new(Player.Character.HumanoidRootPart.Position, NewCFrame.Position)
+end
+
+TeleportPlayer(workspace.KrampusNightMap.Stations.PresentStations.PlushieBox.TakeRob.CFrame)
+fireproximityprompt(RobPrompt)
+task.wait(0.5)
+TeleportPlayer(workspace.KrampusNightMap.Stations.PresentStations.StuffingBox.StuffingPoint.CFrame)
+fireproximityprompt(MakePlushPrompt)
+task.wait(0.25)
+TeleportPlayer(OldCFrame)
+		
+end, Color3.new(0.372549, 0.792157, 1), nil, true)
+
+AddFunction("Main", "MakeBob", "Make Bob", 3, function()																--Make Bob
+
+local Player = game.Players.LocalPlayer
+local OldCFrame = Player.Character.HumanoidRootPart.CFrame
+local BobPrompt = workspace.KrampusNightMap.Stations.PresentStations.PlushieBox.TakeBob.TakePrompt
+local MakePlushPrompt = workspace.KrampusNightMap.Stations.PresentStations.StuffingBox.StuffingPoint.StuffPrompt
+
+BobPrompt.HoldDuration = 0
+MakePlushPrompt.HoldDuration = 0
+
+function TeleportPlayer(NewCFrame)
+    Player.Character.HumanoidRootPart.CFrame = NewCFrame
+    task.wait(0.25)
+    Player.Character.HumanoidRootPart.CFrame = CFrame.new(Player.Character.HumanoidRootPart.Position, NewCFrame.Position)
+end
+
+TeleportPlayer(workspace.KrampusNightMap.Stations.PresentStations.PlushieBox.TakeBob.CFrame)
+fireproximityprompt(BobPrompt)
+task.wait(0.5)
+TeleportPlayer(workspace.KrampusNightMap.Stations.PresentStations.StuffingBox.StuffingPoint.CFrame)
+fireproximityprompt(MakePlushPrompt)
+task.wait(0.25)
+TeleportPlayer(OldCFrame)
+		
+end, Color3.new(0.372549, 0.792157, 1), nil, true)
+
+else                                                --Slap Battles
+
+AddSection("Main", "Main", 1)																--Main Section
+task.wait(0.25)
+AddFunction("Main", "OpenJerryPortal", "Open Jerry Portal", 1, function()																--Jerry Portal
+
+for _, Peep in pairs(workspace.Arena.XmasSnowPeeps:GetChildren()) do
+    game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = Peep.CFrame
+    task.wait(0.1)
+    fireclickdetector(Peep.ClickDetector)
+end
 
 end, Color3.new(0.372549, 0.792157, 1), nil, true)
 
@@ -429,7 +507,7 @@ AddFunction("Badges", "GetGloveShopKeeper", "Get Glove ShopKeeper", 8, function(
 	if game.PlaceId == SlapBattlesID then
 		print("Пожалуйста Зайдите В Нужный Плейс")
 	else
-		loadstring(game:HttpGet("https://raw.githubusercontent.com/Articles-Hub/ROBLOXScript/refs/heads/main/File-Script/Slap_Battles.lua"))()
+		--loadstring(game:HttpGet("https://raw.githubusercontent.com/Articles-Hub/ROBLOXScript/refs/heads/main/File-Script/Slap_Battles.lua"))()
 	end
 
 end, Color3.new(0.54902, 0.184314, 0), nil, false)
