@@ -15,7 +15,7 @@ local Players = game:GetService("Players")
 local player = Players.LocalPlayer
 local character = player.Character or player.CharacterAdded:Wait()
 
-spawn(function()
+task.spawn(function()
     while wait(1) do
         local map = workspace:FindFirstChild("Map")
         if map then
@@ -28,7 +28,7 @@ spawn(function()
     end
 end)
 
-while wait() do
+while task.wait() do
     local map = workspace:FindFirstChild("Map")
     if map then
         local gloveLocation = map:FindFirstChild("GloveLocation")
