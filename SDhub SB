@@ -284,6 +284,14 @@ TeleportPlayer(OldCFrame)
 		
 end, Color3.new(0.372549, 0.792157, 1), nil, true)
 
+elseif game.PlaceId == 79885102123162 then                                                --Collector
+
+AddSection("Main", "Main", 1)																--Main Section
+task.wait(0.25)
+AddFunction("Main", "GetGloveCollector", "Get Glove Collector", 1, function()																--Get Collector
+loadstring(game:HttpGet("https://raw.githubusercontent.com/Slime0077/Script/refs/heads/main/Auto%20Collector"))()
+end, Color3.new(0.333333, 0.333333, 0.498039), nil, true)
+
 else                                                --Slap Battles
 
 AddSection("Main", "Main", 1)																--Main Section
@@ -387,25 +395,7 @@ end, Color3.new(1, 1, 0.498039), Color3.new(0, 0, 0), false)
 
 AddFunction("Badges", "GetGloveCollector", "Get Glove Collector", 4, function()																--Collector
 
-		local Player = game.Players.LocalPlayer
-
-		if game.PlaceId == 79885102123162 then
-		loadstring(game:HttpGet("https://raw.githubusercontent.com/Slime0077/Script/refs/heads/main/Auto%20Collector"))()
-		else
-		
-		local tpFunc = queue_on_teleport
-
-		tpFunc([[
-		
-		loadstring(game:HttpGet("https://raw.githubusercontent.com/Slime0077/Script/refs/heads/main/Auto%20Collector"))()
-		
-		]])
-
-		--game:GetService("TeleportService"):Teleport(79885102123162, Player)
-
-	end
-
-
+loadstring(game:HttpGet("https://raw.githubusercontent.com/Slime0077/Script/refs/heads/main/Auto%20Collector"))()
 
 end, Color3.new(0.333333, 0.333333, 0.498039), nil, false)
 
