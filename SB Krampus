@@ -1,13 +1,38 @@
 local Player = game.Players.LocalPlayer
 local Founded = false
 
+local PeepPrompt = workspace.KrampusNightMap.Stations.PresentStations.PlushieBox.TakeSnowPeep.TakePrompt
+local RobPrompt = workspace.KrampusNightMap.Stations.PresentStations.PlushieBox.TakeRob.TakePrompt
+local BobPrompt = workspace.KrampusNightMap.Stations.PresentStations.PlushieBox.TakeBob.TakePrompt
+local MakePlushPrompt = workspace.KrampusNightMap.Stations.PresentStations.StuffingBox.StuffingPoint.StuffPrompt
+local CanePrompt = workspace.KrampusNightMap.CandyCaneBox.TakeCandyCane.TakePrompt
+local FridgePrompt = workspace.KrampusNightMap.Stations.PresentStations.Fridge1.OpenFridge.TakePrompt
+local OvenBakePrompt = workspace.KrampusNightMap.Stations.PresentStations.Oven1.OvenDoor.BakePrompt
+local OvenTakePrompt = workspace.KrampusNightMap.Stations.PresentStations.Oven1.OvenDoor.TakeOutPrompt
+local LockerHidePrompt = workspace.KrampusNightMap.Cover.Locker1.Base.DoorPoint.HidePrompt
+local LockerGetOutPrompt = workspace.KrampusNightMap.Cover.Locker1.Base.GetOutPoint.GetOutPrompt
+
+local CurrentPresent
+local PresentListNumber = 1
+
+PeepPrompt.HoldDuration = 0
+RobPrompt.HoldDuration = 0
+BobPrompt.HoldDuration = 0
+MakePlushPrompt.HoldDuration = 0
+CanePrompt.HoldDuration = 0
+FridgePrompt.HoldDuration = 0
+OvenBakePrompt.HoldDuration = 0
+OvenTakePrompt.HoldDuration = 0
+LockerHidePrompt.HoldDuration = 0
+LockerGetOutPrompt.HoldDuration = 0
+
 local SafePart = Instance.new("Part")
 SafePart.Name = "SafePart"
 SafePart.Parent = workspace
 SafePart.Anchored = true
 SafePart.CanCollide = true
 SafePart.Size = Vector3.new(50, 1, 50)
-SafePart.Position = Vector3.new(-1000, 150, -50)
+SafePart.Position = Vector3.new(-300, 150, -50)
 
 local SafePartTP = Instance.new("Part")
 SafePartTP.Name = "SafePartTP"
@@ -15,7 +40,7 @@ SafePartTP.Parent = workspace
 SafePartTP.Anchored = true
 SafePartTP.CanCollide = false
 SafePartTP.Size = Vector3.new(1, 1, 1)
-SafePartTP.Position = Vector3.new(-1000, 155, -50)
+SafePartTP.Position = Vector3.new(-300, 155, -50)
 
 local function TeleportPlayer(NewCFrame)
     Player.Character.HumanoidRootPart.CFrame = NewCFrame
@@ -23,8 +48,16 @@ local function TeleportPlayer(NewCFrame)
     Player.Character.HumanoidRootPart.CFrame = CFrame.new(Player.Character.HumanoidRootPart.Position, NewCFrame.Position)
 end
 
-local function TeleportPlayerToSafeSpot()
-    Player.Character.HumanoidRootPart.CFrame = SafePartTP.CFrame
+local function TeleportPlayerToSafeSpot(Hide)
+    if Hide == true then
+        Player.Character.HumanoidRootPart.CFrame = workspace.KrampusNightMap.Cover.Locker1.Base.CFrame
+        task.wait(0.25)
+        fireproximityprompt(LockerHidePrompt)
+    else
+        Player.Character.HumanoidRootPart.CFrame = workspace.KrampusNightMap.Cover.Locker1.Base.CFrame
+        task.wait(0.25)
+        fireproximityprompt(LockerGetOutPrompt)
+    end
     task.wait(0.25)
 end
 
@@ -36,10 +69,11 @@ task.spawn(function()
     while true do
         if game:GetService("Players").LocalPlayer.PlayerGui.ChaseVignette.Vignette.Bottom.BackgroundTransparency ~= 1 then
             Founded = true
-            TeleportPlayerToSafeSpot()
+            TeleportPlayerToSafeSpot(true)
             repeat
                 task.wait(0.25)
             until game:GetService("Players").LocalPlayer.PlayerGui.ChaseVignette.Vignette.Bottom.BackgroundTransparency == 1
+            TeleportPlayerToSafeSpot(false)
             Founded = false
         end
         task.wait(0.25)
@@ -58,27 +92,6 @@ local function WaitChase(NeededSafeSpot)
         task.wait(0.25)
     end
 end
-
-local PeepPrompt = workspace.KrampusNightMap.Stations.PresentStations.PlushieBox.TakeSnowPeep.TakePrompt
-local RobPrompt = workspace.KrampusNightMap.Stations.PresentStations.PlushieBox.TakeRob.TakePrompt
-local BobPrompt = workspace.KrampusNightMap.Stations.PresentStations.PlushieBox.TakeBob.TakePrompt
-local MakePlushPrompt = workspace.KrampusNightMap.Stations.PresentStations.StuffingBox.StuffingPoint.StuffPrompt
-local CanePrompt = workspace.KrampusNightMap.CandyCaneBox.TakeCandyCane.TakePrompt
-local FridgePrompt = workspace.KrampusNightMap.Stations.PresentStations.Fridge1.OpenFridge.TakePrompt
-local OvenBakePrompt = workspace.KrampusNightMap.Stations.PresentStations.Oven1.OvenDoor.BakePrompt
-local OvenTakePrompt = workspace.KrampusNightMap.Stations.PresentStations.Oven1.OvenDoor.TakeOutPrompt
-
-local CurrentPresent
-local PresentListNumber = 1
-
-PeepPrompt.HoldDuration = 0
-RobPrompt.HoldDuration = 0
-BobPrompt.HoldDuration = 0
-MakePlushPrompt.HoldDuration = 0
-CanePrompt.HoldDuration = 0
-FridgePrompt.HoldDuration = 0
-OvenBakePrompt.HoldDuration = 0
-OvenTakePrompt.HoldDuration = 0
 
 local function AddItemToPresent()
     if not CurrentPresent then
@@ -125,13 +138,15 @@ local function BakeGinger()
     TeleportPlayer(workspace.KrampusNightMap.Stations.PresentStations.Oven1.OvenDoor.CFrame)
     fireproximityprompt(OvenBakePrompt)
     task.wait(0.5)
-    TeleportPlayerToSafeSpot()
+    TeleportPlayerToSafeSpot(true)
     while true do
         if OvenTakePrompt.Enabled == true then
             break
         end
         task.wait(0.25)
     end
+    TeleportPlayerToSafeSpot(false)
+    task.wait(0.25)
     TeleportPlayer(workspace.KrampusNightMap.Stations.PresentStations.Oven1.OvenDoor.CFrame)
     fireproximityprompt(OvenTakePrompt)
 end
@@ -217,4 +232,3 @@ MakeItem(PresentListTable[2])
 MakeItem(PresentListTable[3])
 MakeItem(PresentListTable[4])
 AddPresentToSleigh()
-
