@@ -178,7 +178,7 @@ local function AddFunctionTextBox(SectionName, FunctionName, FunctionText, Layou
 	end)
 end
 
-if game.PlaceId == 1930863474 then                                                --Jerry
+if game.PlaceId == 95706409702231 then                                                --Jerry
 
 AddSection("Main", "Main", 1)																--Main Section
 task.wait(0.25)
